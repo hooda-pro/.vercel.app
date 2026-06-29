@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>مصر كأس العالم 2026 - سجّل الآن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --dark: #1a1c1e;
+    --darker: #121416;
+    --card: #222528;
+    --card2: #2a2e32;
+    --gold: #c9a227;
+    --gold2: #e8b84b;
+    --red: #c0392b;
+    --text: #e8e8e8;
+    --muted: #9aa0a6;
+    --border: rgba(201,162,39,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--darker);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ───── STARS BG ───── */
+  .stars-bg {
+    position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  }
+  .star {
+    position: absolute; background: #fff; border-radius: 50%;
+    animation: twinkle var(--d, 3s) ease-in-out infinite;
+    opacity: 0;
+  }
+  @keyframes twinkle {
+    0%,100% { opacity: 0; }
+    50% { opacity: var(--op, .6); }
+  }
+
+  /* ───── BALL FLOAT ───── */
+  .ball-wrap {
+    position: fixed; top: 15%; right: -80px; z-index: 0; pointer-events: none;
+    animation: floatBall 8s ease-in-out infinite;
+  }
+  .ball {
+    width: 90px; height: 90px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff 0%, #ddd 40%, #888 100%);
+    box-shadow: inset -8px -8px 20px rgba(0,0,0,.4), 0 0 30px rgba(201,162,39,.2);
+    position: relative; overflow: hidden;
+  }
+  .ball::before {
+    content: '';
+    position: absolute; inset: 0; border-radius: 50%;
+    background: repeating-conic-gradient(#222 0deg 30deg, transparent 30deg 60deg);
+    opacity: .3; mix-blend-mode: multiply;
+  }
+  @keyframes floatBall {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(180deg); }
+  }
+
+  /* ───── HERO ───── */
+  .hero {
+    position: relative; z-index: 1;
+    background: linear-gradient(180deg, #0d0e10 0%, var(--darker) 100%);
+    padding: 0 0 40px;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero-flag {
+    display: flex; height: 6px; width: 100%;
+  }
+  .hero-flag span { flex: 1; }
+  .hero-flag span:nth-child(1) { background: #c0392b; }
+  .hero-flag span:nth-child(2) { background: #fff; }
+  .hero-flag span:nth-child(3) { background: #000; }
+
+  .hero-top {
+    padding: 28px 20px 0;
+    position: relative;
+  }
+
+  .trophy-icon {
+    font-size: 52px; margin-bottom: 4px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+  }
+
+  .hero h1 {
+    font-size: 28px; font-weight: 900;
+    line-height: 1.2;
+    background: linear-gradient(135deg, var(--gold2), #fff, var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 4px;
+  }
+  .hero .subtitle {
+    font-size: 14px; color: var(--muted); margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+
+  .prize-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #000;
+    font-size: 15px; font-weight: 700;
+    padding: 8px 24px;
+    border-radius: 30px;
+    margin-bottom: 24px;
+    animation: glow 2s ease-in-out infinite;
+  }
+  @keyframes glow {
+    0%,100% { box-shadow: 0 0 10px rgba(201,162,39,.4); }
+    50% { box-shadow: 0 0 25px rgba(201,162,39,.8); }
+  }
+
+  /* ───── PLAYERS STRIP ───── */
+  .players-section {
+    position: relative; z-index: 1;
+    background: linear-gradient(180deg, #0a0b0c 0%, var(--dark) 100%);
+    padding: 8px 0 0;
+    overflow: hidden;
+  }
+
+  .players-label {
+    text-align: center; font-size: 11px; letter-spacing: 2px;
+    color: var(--gold); margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .players-track-wrap {
+    overflow: hidden; width: 100%;
+    mask-image: linear-gradient(90deg, transparent 0%, #fff 12%, #fff 88%, transparent 100%);
+  }
+  .players-track {
+    display: flex; gap: 16px;
+    width: max-content;
+    animation: scrollPlayers 28s linear infinite;
+  }
+  .players-track:hover { animation-play-state: paused; }
+  @keyframes scrollPlayers {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .player-card {
+    display: flex; flex-direction: column; align-items: center;
+    width: 100px; flex-shrink: 0;
+  }
+  .player-img-wrap {
+    width: 80px; height: 80px; border-radius: 50%; overflow: hidden;
+    border: 2px solid var(--gold);
+    position: relative;
+    background: var(--card2);
+  }
+  .player-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover; object-position: top;
+  }
+  .player-img-bg {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,.7) 100%);
+  }
+  .player-name {
+    font-size: 11px; font-weight: 700; margin-top: 6px;
+    color: var(--text); text-align: center;
+  }
+  .player-number {
+    font-size: 10px; color: var(--gold); font-weight: 600;
+  }
+
+  /* ───── FORM SECTION ───── */
+  .form-section {
+    position: relative; z-index: 1;
+    padding: 32px 16px 48px;
+  }
+
+  .form-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px 20px;
+    max-width: 480px; margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+  .form-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--red), var(--gold), var(--red));
+  }
+
+  .form-title {
+    text-align: center;
+    font-size: 20px; font-weight: 900;
+    color: var(--gold2);
+    margin-bottom: 4px;
+  }
+  .form-sub {
+    text-align: center; font-size: 13px; color: var(--muted);
+    margin-bottom: 22px;
+  }
+
+  .field-group { margin-bottom: 16px; }
+  .field-group label {
+    display: block; font-size: 13px; font-weight: 600;
+    color: var(--muted); margin-bottom: 6px;
+  }
+  .field-group label span.req { color: var(--gold); margin-right: 2px; }
+
+  .field-group input,
+  .field-group select,
+  .field-group textarea {
+    width: 100%;
+    background: var(--card2);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px; color: var(--text);
+    transition: border-color .2s;
+    outline: none;
+    direction: rtl;
+  }
+  .field-group input::placeholder,
+  .field-group textarea::placeholder { color: #555; }
+  .field-group input:focus,
+  .field-group select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,162,39,.12);
+  }
+  .field-group select option { background: #1a1c1e; color: #fff; }
+
+  .phone-wrap {
+    display: flex; gap: 10px; align-items: stretch;
+  }
+  .phone-prefix {
+    background: var(--card2);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 10px;
+    padding: 12px 12px;
+    font-size: 13px; color: var(--gold); font-weight: 700;
+    white-space: nowrap;
+    display: flex; align-items: center;
+  }
+  .phone-wrap input { flex: 1; }
+
+  .platform-chips {
+    display: flex; gap: 8px; margin-top: 6px;
+  }
+  .chip {
+    flex: 1;
+    padding: 10px 8px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(255,255,255,.1);
+    background: var(--card2);
+    text-align: center; font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: all .2s;
+    color: var(--muted);
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .chip.wa { --color: #25D366; }
+  .chip.fb { --color: #1877F2; }
+  .chip:hover, .chip.active {
+    border-color: var(--color, var(--gold));
+    color: var(--color, var(--gold));
+    background: rgba(255,255,255,.04);
+  }
+
+  .age-row {
+    display: flex; gap: 10px;
+  }
+  .age-row .field-group { flex: 1; }
+
+  .submit-btn {
+    width: 100%; margin-top: 20px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: #000; font-family: 'Cairo', sans-serif;
+    font-size: 17px; font-weight: 900;
+    border: none; border-radius: 12px;
+    padding: 15px;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    letter-spacing: .5px;
+  }
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201,162,39,.4);
+  }
+  .submit-btn:active { transform: scale(.98); }
+
+  /* ───── SUCCESS SCREEN ───── */
+  .success-screen {
+    display: none;
+    text-align: center; padding: 40px 24px;
+  }
+  .success-screen.show { display: block; }
+  .success-icon {
+    font-size: 64px; margin-bottom: 16px;
+    animation: bounceIn .6s ease-out;
+  }
+  @keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .success-screen h2 {
+    font-size: 24px; font-weight: 900; color: var(--gold2);
+    margin-bottom: 8px;
+  }
+  .success-screen p {
+    font-size: 15px; color: var(--muted); margin-bottom: 28px;
+    line-height: 1.7;
+  }
+  .wa-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #25D366; color: #fff;
+    font-family: 'Cairo', sans-serif; font-size: 16px; font-weight: 700;
+    padding: 14px 28px; border-radius: 12px;
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .wa-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(37,211,102,.4);
+  }
+
+  /* ───── FOOTER ───── */
+  .footer {
+    position: relative; z-index: 1;
+    background: #0a0b0c;
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+  .footer p { font-size: 11px; color: #444; }
+
+  /* ───── SCROLL REVEAL ───── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: all .5s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ───── COUNTDOWN ───── */
+  .countdown-row {
+    display: flex; justify-content: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .cd-box {
+    background: rgba(255,255,255,.06);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px; text-align: center; min-width: 58px;
+  }
+  .cd-box .num {
+    font-size: 22px; font-weight: 900; color: var(--gold2);
+    display: block; line-height: 1;
+  }
+  .cd-box .lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<!-- STARS -->
+<div class="stars-bg" id="stars"></div>
+
+<!-- FLOATING BALL -->
+<div class="ball-wrap"><div class="ball"></div></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-flag"><span></span><span></span><span></span></div>
+  <div class="hero-top">
+    <div class="trophy-icon">🏆</div>
+    <h1>مصر كأس العالم 2026</h1>
+    <p class="subtitle">FIFA WORLD CUP 2026 · EGYPT</p>
+    <div class="prize-badge">🎁 جوايز تصل لـ 30,000 ج+ | للمصريين فقط</div>
+
+    <!-- COUNTDOWN -->
+    <div class="countdown-row" id="cdRow">
+      <div class="cd-box"><span class="num" id="cdD">00</span><div class="lbl">يوم</div></div>
+      <div class="cd-box"><span class="num" id="cdH">00</span><div class="lbl">ساعة</div></div>
+      <div class="cd-box"><span class="num" id="cdM">00</span><div class="lbl">دقيقة</div></div>
+      <div class="cd-box"><span class="num" id="cdS">00</span><div class="lbl">ثانية</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAYERS -->
+<section class="players-section">
+  <div class="players-label">⚽ نجوم المنتخب</div>
+  <div class="players-track-wrap">
+    <div class="players-track" id="track"></div>
+  </div>
+  <div style="height:20px"></div>
+</section>
+
+<!-- FORM -->
+<section class="form-section">
+  <div class="form-card reveal" id="formCard">
+    <!-- FORM -->
+    <div id="formWrap">
+      <div class="form-title">سجّل الآن 🎯</div>
+      <div class="form-sub">أدخل بياناتك واشترك في سحب الجوايز الكبيرة</div>
+
+      <div class="field-group">
+        <label><span class="req">*</span> الاسم بالكامل</label>
+        <input id="fName" type="text" placeholder="اكتب اسمك كامل هنا">
+      </div>
+
+      <div class="field-group">
+        <label><span class="req">*</span> رقم الهاتف (واتساب)</label>
+        <div class="phone-wrap">
+          <div class="phone-prefix">🇪🇬 +20</div>
+          <input id="fWA" type="tel" placeholder="01xxxxxxxxx" maxlength="11">
+        </div>
+        <div style="height:8px"></div>
+        <label><span class="req">*</span> رقم هاتف (فيسبوك)</label>
+        <div class="phone-wrap">
+          <div class="phone-prefix">🇪🇬 +20</div>
+          <input id="fFB" type="tel" placeholder="01xxxxxxxxx" maxlength="11">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label><span class="req">*</span> رقم البطاقة الوطنية (الهوية)</label>
+        <input id="fID" type="text" placeholder="أدخل رقم بطاقتك الشخصية" maxlength="14" inputmode="numeric">
+      </div>
+
+      <div class="field-group">
+        <label><span class="req">*</span> مكان الإقامة (بالتفاصيل)</label>
+        <input id="fCity" type="text" placeholder="المحافظة - المدينة - الحي / القرية">
+      </div>
+
+      <div class="field-group">
+        <label><span class="req">*</span> الجنسية</label>
+        <select id="fNat">
+          <option value="">-- اختر جنسيتك --</option>
+          <option value="مصرية">🇪🇬 مصرية</option>
+          <option value="سعودية">🇸🇦 سعودية</option>
+          <option value="إماراتية">🇦🇪 إماراتية</option>
+          <option value="كويتية">🇰🇼 كويتية</option>
+          <option value="أردنية">🇯🇴 أردنية</option>
+          <option value="سودانية">🇸🇩 سودانية</option>
+          <option value="ليبية">🇱🇾 ليبية</option>
+          <option value="تونسية">🇹🇳 تونسية</option>
+          <option value="جزائرية">🇩🇿 جزائرية</option>
+          <option value="أخرى">🌍 أخرى</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label><span class="req">*</span> العمر</label>
+        <select id="fAge">
+          <option value="">-- اختر سنك --</option>
+          <option value="15-17">15 - 17 سنة</option>
+          <option value="18-24">18 - 24 سنة</option>
+          <option value="25-34">25 - 34 سنة</option>
+          <option value="35-44">35 - 44 سنة</option>
+          <option value="45-54">45 - 54 سنة</option>
+          <option value="55+">55 سنة فأكثر</option>
+        </select>
+      </div>
+
+      <div id="errMsg" style="display:none;color:#e74c3c;font-size:13px;text-align:center;margin-top:8px;"></div>
+
+      <button class="submit-btn" onclick="handleSubmit()">🚀 اشترك دلوقتي</button>
+
+      <p style="text-align:center;font-size:11px;color:#444;margin-top:14px;">
+        بالاشتراك توافق على شروط المسابقة | للمصريين فقط
+      </p>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-screen" id="successWrap">
+      <div class="success-icon">🎉</div>
+      <h2>تم تسجيلك بنجاح!</h2>
+      <p>شكراً ليك على اشتراكك في مسابقة كأس العالم للمصريين<br>هنتواصل معاك على واتساب قريباً إن شاء الله 🙏</p>
+      <a class="wa-btn" id="waLink" href="#">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        تواصل على واتساب
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>© 2026 مسابقة مصر كأس العالم FIFA — للمصريين فقط</p>
+  <p style="margin-top:4px">توزيع جوائز حصري | جوائز تصل لـ 30,000 ج</p>
+</footer>
+
+<script>
+// ── STARS ──
+(function(){
+  const c = document.getElementById('stars');
+  for(let i=0;i<80;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    const sz = Math.random()*2+1;
+    s.style.cssText=`
+      width:${sz}px;height:${sz}px;
+      top:${Math.random()*100}%;left:${Math.random()*100}%;
+      --d:${2+Math.random()*4}s;
+      --op:${.3+Math.random()*.7};
+      animation-delay:${Math.random()*5}s;
+    `;
+    c.appendChild(s);
+  }
+})();
+
+// ── PLAYERS ──
+const players = [
+  { name:'محمد صلاح', num:'10', url:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Mohamed_Salah_2018.jpg/330px-Mohamed_Salah_2018.jpg' },
+  { name:'أحمد حجازي', num:'5',  url:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Ahmed_Hegazi_2019.jpg/330px-Ahmed_Hegazi_2019.jpg' },
+  { name:'محمد صلاح', num:'10', url:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Mohamed_Salah_2018.jpg/330px-Mohamed_Salah_2018.jpg' },
+  { name:'أحمد حجازي', num:'5',  url:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Ahmed_Hegazi_2019.jpg/330px-Ahmed_Hegazi_2019.jpg' },
+  { name:'محمد صلاح', num:'10', url:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Mohamed_Salah_2018.jpg/330px-Mohamed_Salah_2018.jpg' },
+  { name:'أحمد حجازي', num:'5',  url:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Ahmed_Hegazi_2019.jpg/330px-Ahmed_Hegazi_2019.jpg' },
+];
+
+// Duplicate for seamless loop
+const allPlayers = [...players, ...players, ...players, ...players];
+const track = document.getElementById('track');
+allPlayers.forEach(p => {
+  const img = new Image();
+  img.src = p.url;
+  const el = document.createElement('div');
+  el.className='player-card';
+  el.innerHTML=`
+    <div class="player-img-wrap">
+      <img src="${p.url}" alt="${p.name}" loading="lazy" onerror="this.parentNode.style.background='#333'">
+      <div class="player-img-bg"></div>
+    </div>
+    <div class="player-name">${p.name}</div>
+    <div class="player-number">#${p.num}</div>
+  `;
+  track.appendChild(el);
+});
+
+// ── COUNTDOWN ──
+const target = new Date('2026-06-11T00:00:00');
+function updateCd(){
+  const now = new Date();
+  let diff = Math.max(0, target - now);
+  const d = Math.floor(diff/86400000); diff%=86400000;
+  const h = Math.floor(diff/3600000); diff%=3600000;
+  const m = Math.floor(diff/60000); diff%=60000;
+  const s = Math.floor(diff/1000);
+  document.getElementById('cdD').textContent=String(d).padStart(2,'0');
+  document.getElementById('cdH').textContent=String(h).padStart(2,'0');
+  document.getElementById('cdM').textContent=String(m).padStart(2,'0');
+  document.getElementById('cdS').textContent=String(s).padStart(2,'0');
+}
+updateCd(); setInterval(updateCd,1000);
+
+// ── REVEAL ──
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// ── FORM ──
+function handleSubmit(){
+  const fields = {
+    name: document.getElementById('fName').value.trim(),
+    wa: document.getElementById('fWA').value.trim(),
+    fb: document.getElementById('fFB').value.trim(),
+    id: document.getElementById('fID').value.trim(),
+    city: document.getElementById('fCity').value.trim(),
+    nat: document.getElementById('fNat').value,
+    age: document.getElementById('fAge').value,
+  };
+  const err = document.getElementById('errMsg');
+
+  if(!fields.name){return showErr('من فضلك أدخل اسمك بالكامل ❌');}
+  if(fields.wa.length<10){return showErr('رقم الواتساب غير صحيح ❌');}
+  if(fields.fb.length<10){return showErr('رقم الفيسبوك غير صحيح ❌');}
+  if(fields.id.length<14){return showErr('رقم البطاقة يجب أن يكون 14 رقم ❌');}
+  if(!fields.city){return showErr('من فضلك أدخل مكان إقامتك ❌');}
+  if(!fields.nat){return showErr('من فضلك اختر جنسيتك ❌');}
+  if(!fields.age){return showErr('من فضلك اختر سنك ❌');}
+
+  err.style.display='none';
+
+  // Build WA link
+  const msg=encodeURIComponent(
+    `مرحباً، لقد سجّلت في مسابقة مصر كأس العالم 2026\n\n` +
+    `الاسم: ${fields.name}\n` +
+    `الجنسية: ${fields.nat}\n` +
+    `العمر: ${fields.age}\n` +
+    `المحافظة: ${fields.city}`
+  );
+  document.getElementById('waLink').href=`https://wa.me/20${fields.wa.replace(/^0/,'')}?text=${msg}`;
+
+  document.getElementById('formWrap').style.display='none';
+  document.getElementById('successWrap').classList.add('show');
+  window.scrollTo({top:document.getElementById('formCard').offsetTop-20,behavior:'smooth'});
+}
+
+function showErr(msg){
+  const el=document.getElementById('errMsg');
+  el.textContent=msg; el.style.display='block';
+}
+</script>
+</body>
+</html>
